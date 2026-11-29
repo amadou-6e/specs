@@ -105,7 +105,8 @@ Maintain a supported capability inventory mapped to applicable checks. Real
 internal-agent MCP acceptance must create a new target graph, resolve dependent
 settings, save/reload, validate and run with an independently checked result;
 also edit an existing flow and diagnose/repair a controlled failure. Cover a
-pinned Skill/registered MCP path and an independently worded holdout. Source
+pinned Skill and a registered MCP server path, which may share one graph, and an
+independently worded holdout. Source
 graphs may exist for edit/combine tests; no prebuilt target may masquerade as
 agent authoring. Verify no human editor save between agent save and execution.
 
