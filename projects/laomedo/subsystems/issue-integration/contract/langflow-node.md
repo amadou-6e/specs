@@ -150,8 +150,10 @@ Selecting a different connection clears discovered labels and Issue/PR choices.
 An explicit Configured host connection option retains the existing operator-owned
 service path, shown disabled with "Not configured" when unavailable. A saved
 connection owned by another profile appears only as "Connection unavailable",
-without its account name. An empty selection asks the user to choose a connection. A selected
-saved account never falls back to that host service or another account.
+without its account name. An empty selection asks the user to choose a connection.
+At execution, an empty connection retains the existing configured-host or public
+read path; it is not a saved-account selection. A selected saved account never
+falls back to that host service, the public path or another account.
 
 Before discovery and execution, revalidate the current profile/browser lease,
 connection generation, numeric repository identity, exact consented repository name
