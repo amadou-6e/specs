@@ -268,6 +268,13 @@ silently replayed; a new run requires new approval and cannot erase an existing
 unknown effect record. Approval cannot authorize arbitrary endpoints, PR merge
 or issue creation.
 
+Host-owned saved-account PR feedback reservations remain valid until the approved
+run's deadline, including when an Agent takes longer than five minutes. Applying
+the proposal still requires the initiating live login, current repository access
+and a valid scoped grant; renewal cannot extend the run deadline or revive revoked
+authority. The configured-host feedback path retains its existing five-minute
+reservation limit.
+
 New account-owned private Apps request Issues and Pull requests write, alongside
 Contents/Metadata read. Existing Apps have an explicit permission-update path to
 their own GitHub settings and installation approval, then current access is
