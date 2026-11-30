@@ -202,6 +202,14 @@ broker-only storage. The graph runtime cannot write that database or supply
 authoritative user records or JWTs to the broker. Its operational graph database
 is separate from the broker's identity and credential state.
 
+Owner clarification on 2026-11-30: flow definitions and run history use a
+physically separate database from profile identities, password verification and
+signing state, even when only trusted broker code writes those operational
+records. An untrusted graph runtime receives access to neither broker database.
+Operational ownership uses the broker-verified profile identity; operational
+records cannot establish authentication or mint authority. Existing history is
+not silently deleted, reassigned or copied into the identity store during setup.
+
 The user selected normal local-profile run history, including private Issue/PR text.
 Disconnect stops future GitHub access but does not erase history already acquired
 by that profile. Native flow, job, trace, build-history and message reads must be
@@ -209,6 +217,15 @@ restricted to that owning profile. Exported flow definitions must omit private
 runtime output. A public/shared execution route cannot acquire a profile's GitHub
 access. Downstream Agents may receive the authorized Issue/PR text, never its
 credential or reusable browser admission.
+
+Owner-selected mixed-connection behavior on 2026-11-30: private content acquired
+through a saved account may flow to a configured-host Issue/PR write, directly
+or through an Agent. The user is responsible for the configured destination.
+The host write still requires its existing operator-owned mediation grant and
+exact-target/effect controls; saved-account run approval never creates or
+broadens host authority. Do not add a separate mixed-graph refusal or expand the
+saved-account approval to cover host writes. A failed saved-account operation
+must never switch to the host path, or vice versa.
 
 The host binds each private graph run to its initiating profile/lease, exact graph,
 job, vertex, selected connection generation and repository. That binding remains
@@ -296,3 +313,10 @@ expired/revoked admission, generation rotation, stale choices, repeated evaluati
 unknown delivery, owner-scoped history/cache/events and output-free exports.
 Credential-free tests support these controls but are not live acceptance. A source
 or layout review does not establish that native graph execution is integrated.
+
+Verify the separate operational and identity database files and their contents:
+flow definitions and run-history rows belong only to the operational database;
+profile authentication material belongs only to the identity/custody stores.
+Exercise a mixed saved-account-read/configured-host-write graph using separately
+authorized host authority, and refuse missing or mismatched host grants without
+replaying effects or treating saved-account approval as host permission.
