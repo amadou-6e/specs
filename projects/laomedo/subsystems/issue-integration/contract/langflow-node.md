@@ -303,6 +303,48 @@ updates and approves permissions on GitHub, Check access verifies them online;
 "Back to node" restores the same graph selection without starting a run. GitHub permission is only an upper
 bound; it never replaces the narrower per-run approval.
 
+### Maintained isolated launch
+
+The maintained `laomedo-app` command offers explicit `--private-connections`
+startup for the trusted catalog broker and isolated graph worker. Preserve the
+existing runner-config launch mode for deployments without saved connections;
+never load saved credentials into that unrestricted graph application or fall
+back to it after an isolated startup failure. These are operator CLI controls,
+not additional browser screens or sign-in steps.
+
+Isolated startup requires the compiled `--frontend`, trusted `--components`,
+private `--state`, exact loopback `--port`, immutable `--worker-image` digest and
+the existing independently supervised `--worker-lease-state`. Optional
+`--provider-source` selects an admitted clean source export; `--activity-db`
+retains an explicitly selected history file. A runner config cannot silently
+configure this mode. Startup itself submits no Agent task or graph run and
+creates no write grant. It does not install or replace an OS supervisor.
+
+Initialize ownership markers only for an explicitly selected empty state root.
+An existing installation must have recognized markers matching its origin and
+port. Preserve its profiles, hashes, signing keys, vault bindings and identifiers.
+Refuse unknown populated state, links/reparse points, public/private overlap and
+an occupied port; never search for another port, reset identity or reinterpret a
+legacy database as a fresh installation. Existing co-located flow/history rows
+require a separately prepared preservation/cutover procedure before startup.
+Normal startup neither moves nor discards them.
+
+Launch the broker in a fresh process with an explicit filtered environment before
+native settings or credential services load. Keep OS/runtime essentials and
+explicitly selected local host-service URLs and token-file paths; omit ambient
+provider credentials, API keys, proxy settings, arbitrary native auth overrides
+and workspace dotenv loading. Token contents are never command arguments or
+serialized launch settings. Effective native settings must still enforce local
+profile admission and the separate identity/operational database paths. The
+broker alone can open identity and credential stores; graph workers retain the
+existing network, mount, process and credential restrictions.
+
+Verify fresh initialization and recognized restart using actual native services,
+stable-origin browser login, separate physical database contents, worker lease
+readiness and refusal of unsafe state/configuration. Exercise the maintained
+command, not a verification launcher. Synthetic credentials and model replies
+support transport checks but do not replace the live acceptance below.
+
 ### Acceptance for saved accounts
 
 Use the real authenticated UI and an owner-approved disposable private repository:
