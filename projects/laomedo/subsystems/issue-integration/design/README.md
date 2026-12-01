@@ -27,3 +27,10 @@ interface shapes.
 - [GitHub Issue interaction model](github-issue-node.drawio): live selectors, all-label matching, incoming operations and outcomes.
 - [GitHub PR interaction model](github-pr-node.drawio): corresponding PR selectors, viewer and operation states.
 - [PR operation graph](pr-operation.drawio): one PR reads, one Agent returns an operation to the same PR, which applies it once and stops.
+
+Owner deferral, 2026-12-01: the saved-account pages' S07 connection-settings
+proposal and access-check states are future work, not current #286 UI acceptance.
+The future location is a Settings tab in the graph's left column. Retain the
+editable proposals for that work; no dialog or full-page navigation is selected.
+The [node contract](../contract/langflow-node.md#saved-github-account-connections-286)
+keeps current permission checks and run approval mandatory.

@@ -293,15 +293,26 @@ authority. The configured-host feedback path retains its existing five-minute
 reservation limit.
 
 New account-owned private Apps request Issues and Pull requests write, alongside
-Contents/Metadata read. Existing Apps have an explicit permission-update path to
-their own GitHub settings and installation approval, then current access is
-rechecked. Never replace an App automatically, borrow another account's App or
-claim permissions before GitHub confirms them. The node's "Review GitHub access"
-action opens Settings for that selected connection. Settings shows the required
-Issues/PR permissions, "Open App settings" and "Check access". After the owner
-updates and approves permissions on GitHub, Check access verifies them online;
-"Back to node" restores the same graph selection without starting a run. GitHub permission is only an upper
-bound; it never replaces the narrower per-run approval.
+Contents/Metadata read. Existing Apps need their own GitHub settings and installation
+approval updated before using additional permissions. Never replace an App
+automatically, borrow another account's App or claim permissions before GitHub
+confirms them. Missing permissions still refuse the operation. GitHub permission
+is only an upper bound; it never replaces the narrower per-run approval.
+
+Owner deferral on 2026-12-01: the new connection-settings and permission-upgrade
+interface is deferred from #286. Future graph settings belong in a **Settings tab
+in the graph's left column**, preserving the graph context. This placement does
+not change profile-owned connection or credential custody. The editable S07
+settings screens and outcome states are retained as future proposals; neither a
+dialog nor full-page Settings navigation is selected for current implementation.
+
+When that interface is picked up, it must retain the selected connection and
+repository, show the required Issues/PR permissions, and offer "Open App settings"
+and an explicit online "Check access". The user updates and approves the same
+private App's permissions on GitHub; the check creates no write authority. Return
+to the graph preserves its selection without starting a run. These deferred UI
+controls are not completion criteria for #286; current permission enforcement,
+once-per-run approval and private read/write acceptance remain required.
 
 ### Maintained isolated launch
 
