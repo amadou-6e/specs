@@ -356,6 +356,55 @@ readiness and refusal of unsafe state/configuration. Exercise the maintained
 command, not a verification launcher. Synthetic credentials and model replies
 support transport checks but do not replace the live acceptance below.
 
+### Offline preservation of an existing installation
+
+Owner scope approval on 2026-12-01 includes development and testing of a limited
+offline preservation command for existing profiles and co-located flow history.
+It does not authorize applying the command to personal data or stopping a running
+installation. The later apply decision uses a concrete report of exact paths,
+processes, backup location, verified counts and expected interruption.
+
+The command is separate from startup, HTTP APIs, graph nodes, Agents and MCP tools.
+Its inspect, prepare, apply and reconcile phases retain the same state root,
+origin/port, profile IDs, signing key and credential references. No vault secrets
+are read, copied, decrypted, rotated or exported. Provider directories, volume
+bindings and an existing separate activity store retain their locations.
+
+Admit only recognized current schema and ownership. Refuse ambiguous paths,
+corruption, required journal recovery, populated project authentication settings,
+unclassified secret-bearing configuration, and populated tables with incoming
+references to the operational tables. Re-inventory dependencies under the pinned
+native version; never silently delete, cascade or reclassify those records. Such
+data remains preserved and needs a separately selected handling scope.
+
+Preparation requires a cold installation, its existing ownership locks and proven
+OS-level writer exclusion throughout snapshot, staging and publication. Confirm
+the exact old launcher cannot reopen the root; unknown shutdown or active work
+blocks. On Windows, prove writer/mapping exclusion, existing and newly created
+WAL/shared-memory sidecars, and same-volume replacement using disposable data
+before enabling apply. If the combined exclusion cannot be proved, do not build
+an enabled apply path. A successful file move alone proves neither two-file
+atomicity nor power-failure durability.
+
+Keep a verified consistent full SQLite backup and private staging under an
+owner-only `<state>/maintenance/<operation-id>/` directory outside public and
+Agent mounts. Check capacity and access controls before preparing it. Every
+original row remains in the backup; there is no automatic deletion. Produce
+complete identity and operational stages using the existing canonical schema,
+preserving exact IDs and values. Check table contents, foreign keys and integrity;
+never coerce history through replacement domain models.
+
+A typed durable maintenance journal and early launcher refusal for pending or
+unknown maintenance must be implemented and independently reviewed before apply
+code exists. Publish the verified operations stage before the identity stage,
+hold the refusal gate through final paired verification, and test interruptions
+at every publication boundary. Reconcile only exact manifest/artifact identities.
+Changed destinations remain stopped with their artifacts intact; never replay row
+deletes, merge unexpected stores or restore a backup over newer data automatically.
+Inspection and reports expose safe phase codes, table names and aggregate counts,
+not profile names, hashes, messages, credentials or private row contents.
+
+
 ### Acceptance for saved accounts
 
 Use the real authenticated UI and an owner-approved disposable private repository:
