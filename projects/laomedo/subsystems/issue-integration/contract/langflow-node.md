@@ -396,7 +396,9 @@ never coerce history through replacement domain models.
 
 A typed durable maintenance journal and early launcher refusal for pending or
 unknown maintenance must be implemented and independently reviewed before apply
-code exists. Publish the verified operations stage before the identity stage,
+code exists. Destination WAL/shared-memory sidecars are moved under exclusion
+before main-file replacement; stale sidecars never remain beside a replaced store.
+Publish the verified operations stage before the identity stage,
 hold the refusal gate through final paired verification, and test interruptions
 at every publication boundary. Reconcile only exact manifest/artifact identities.
 Changed destinations remain stopped with their artifacts intact; never replay row
