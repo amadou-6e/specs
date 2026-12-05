@@ -370,6 +370,18 @@ origin/port, profile IDs, signing key and credential references. No vault secret
 are read, copied, decrypted, rotated or exported. Provider directories, volume
 bindings and an existing separate activity store retain their locations.
 
+The owner's 2026-12-05 decision preserves recognized existing API keys and
+provider settings unchanged in the protected identity/credentials database;
+their presence alone is not a reason to refuse preservation. Classification must
+be explicit and bound to the recognized native schema and field ownership,
+not inferred from a table name or a nonzero row count. Preserve exact stored
+values and credential references without decryption, rotation or export, and
+never place them in the operational database, worker inputs or reports.
+Unknown or unclassified secret-bearing data still blocks preservation,
+including configuration embedded in operational flow records. This decision
+does not waive the project-authentication or incoming-reference refusals below,
+or authorize access to personal credentials or a personal migration.
+
 Admit only recognized current schema and ownership. Refuse ambiguous paths,
 corruption, required journal recovery, populated project authentication settings,
 unclassified secret-bearing configuration, and populated tables with incoming
