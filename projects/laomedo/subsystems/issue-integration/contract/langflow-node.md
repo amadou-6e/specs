@@ -384,9 +384,10 @@ blocks. On Windows, prove writer/mapping exclusion, existing and newly created
 WAL/shared-memory sidecars, and same-file in-place identity rewriting using
 disposable data before enabling apply. The owner's 2026-12-05 design decision
 allows rewriting the identity database while preserving its filename and file
-identity, with verified backup and recovery; it does not authorize applying the
-command to personal data. If the combined exclusion cannot be proved, do not
-build an enabled apply path. A successful write or flush alone proves neither
+identity, with verified backup and operator-reviewed recovery under the rules
+below; it does not authorize applying the command to personal data. If the
+combined exclusion cannot be proved, do not build an enabled apply path.
+A successful write or flush alone proves neither
 two-store atomicity nor power-failure durability.
 
 Keep a verified consistent full SQLite backup and private staging under an
@@ -399,14 +400,18 @@ never coerce history through replacement domain models.
 
 A typed durable maintenance journal and early launcher refusal for pending or
 unknown maintenance must be implemented and independently reviewed before apply
-code exists. Destination WAL/shared-memory sidecars are archived under exclusion
-before publication; stale sidecars never remain beside a published store. Fresh
+code exists. All destination SQLite sidecars, including WAL, shared-memory and
+rollback-journal files, are covered by custody and reconciliation. Existing
+sidecars are archived under exclusion before publication; stale sidecars never
+remain beside a published store. Fresh
 zero-byte guards at the identity sidecar names are permitted only with proven
 creation, custody and release semantics; their presence alone does not establish
 writer or mapping exclusion. Publish the verified operations stage before
 rewriting the identity database from its verified stage, preserving the admitted
 identity file's name and file identity. The journal and reconciliation must
-distinguish original, complete new, partial and unrecognized identity contents;
+use the actual selected rewrite method and its failure model, proven with
+disposable data; this contract does not select raw copying or SQLite-mediated
+rewriting. They must distinguish original, complete new, partial and unrecognized identity contents;
 an interrupted rewrite remains stopped rather than being treated as published.
 Hold the refusal gate through final paired verification, and test interruptions
 at every publication boundary. Reconcile only exact manifest/artifact identities.
