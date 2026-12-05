@@ -369,12 +369,16 @@ Its inspect, prepare, apply and reconcile phases retain the same state root,
 origin/port, profile IDs, signing key and credential references. No vault secrets
 are read, copied, decrypted, rotated or exported. Provider directories, volume
 bindings and an existing separate activity store retain their locations.
+Byte-exact copies of the database in the owner-only maintenance backup and
+identity stage remain permitted under the same custody rules. This does not
+permit opening the vault, decrypting secrets or extracting credential values.
 
 The owner's 2026-12-05 decision preserves recognized existing API keys and
 provider settings unchanged in the protected identity/credentials database;
 their presence alone is not a reason to refuse preservation. Classification must
 be explicit and bound to the recognized native schema and field ownership,
-not inferred from a table name or a nonzero row count. Preserve exact stored
+not inferred from a table name or a nonzero row count. Only fields named in the
+reviewed, schema-bound classification count as known. Preserve exact stored
 values and credential references without decryption, rotation or export, and
 never place them in the operational database, worker inputs or reports.
 Unknown or unclassified secret-bearing data still blocks preservation,
